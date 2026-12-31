@@ -128,7 +128,7 @@ export default {
                 const variableValue = variable.example || `[${variable.label}]`;
                 // 随机颜色
                 // const color = `#${Math.floor(Math.random() * 16777215).toString(16)}`;
-                let hue = null;
+                let hue;
                 do {
                     hue = Math.floor(Math.random() * 360);
                 }while (colorMap.has(hue));
@@ -216,7 +216,7 @@ export default {
         // 添加额外的事件处理，确保中文输入法能正确触发内容更新
         this.$refs.editor.addEventListener('input', this.checkInputCompletion);
     },
-    beforeDestroy() {
+    beforeUnmount() {
         // 移除全局事件监听，防止内存泄漏
         document.removeEventListener('click', this.captureClick);
         document.removeEventListener('selectionchange', this.onSelectionChange);
